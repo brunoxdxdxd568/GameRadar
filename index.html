@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -191,7 +190,7 @@ h1 {
 }
 
 .selected-top h2 { margin: 0 0 8px; }
-.selected-top p { color: var(--muted); font-size: 13px; }
+.selected-top p { color: var(--muted); font-size: 13px; margin: 0; }
 
 .price-button {
   min-height: 45px;
@@ -343,6 +342,7 @@ h1 {
   color: var(--muted);
   font-size: 11px;
   border-top: 1px solid var(--line);
+  line-height: 1.5;
 }
 
 .message {
@@ -418,7 +418,7 @@ footer {
     <img id="selectedImage" alt="Portada del videojuego">
     <div>
       <h2 id="selectedName"></h2>
-      <p>Videojuego seleccionado</p>
+      <p id="selectedStore">Videojuego seleccionado</p>
     </div>
   </div>
   <button class="price-button" id="priceButton">Ver precios</button>
@@ -450,6 +450,7 @@ const suggestions = document.getElementById("suggestions");
 const selectedGame = document.getElementById("selectedGame");
 const selectedImage = document.getElementById("selectedImage");
 const selectedName = document.getElementById("selectedName");
+const selectedStore = document.getElementById("selectedStore");
 const priceButton = document.getElementById("priceButton");
 const results = document.getElementById("results");
 const storeResults = document.getElementById("storeResults");
@@ -497,7 +498,7 @@ function uniqueGames(games) {
   games.forEach(game => {
     if (!game.name) return;
 
-    const key = normalizeText(game.name);
+    const key = `${normalizeText(game.name)}::${normalizeText(game.store || "")}`;
 
     if (!seen.has(key)) {
       seen.set(key, game);
@@ -578,7 +579,7 @@ function renderSuggestions(games) {
 
     const store = document.createElement("div");
     store.className = "suggestion-store";
-    store.textContent = "Videojuego";
+    store.textContent = game.store ? `Disponible en ${game.store}` : "Videojuego";
 
     info.append(name, store);
     item.append(visual, info);
@@ -617,7 +618,6 @@ async function autocomplete() {
       if (requestId !== requestNumber) return;
 
       renderSuggestions(getAllGames(data));
-
     } catch (error) {
       if (requestId !== requestNumber) return;
 
@@ -638,6 +638,9 @@ function selectGame(game) {
 
   searchInput.value = game.name;
   selectedName.textContent = game.name;
+  selectedStore.textContent = game.store
+    ? `Seleccionado desde ${game.store}`
+    : "Videojuego seleccionado";
 
   const imageUrl = getGameImage(game);
 
@@ -663,7 +666,7 @@ function formatPrice(value, currency) {
     !currency ||
     !Number.isFinite(Number(value))
   ) {
-    return "Precio no disponible";
+    return "Sin precio";
   }
 
   try {
@@ -750,7 +753,7 @@ function renderOffer(offer, index) {
             : ''
           }
           <div class="store-name">${store}</div>
-          <div class="store-description">${config.description}</div>
+          <div class="store-description">${config.description} · ${offer.name || ""}</div>
         </div>
       </div>
 
@@ -801,7 +804,6 @@ async function showPrices() {
 
     let offers = data.offers || [];
 
-    // Elegir la oferta más barata de cada tienda.
     const cheapestByStore = new Map();
 
     offers.forEach(offer => {
@@ -816,7 +818,6 @@ async function showPrices() {
         return;
       }
 
-      // Una oferta gratuita tiene prioridad sobre una paga.
       if (offer.isFree === true && current.isFree !== true) {
         cheapestByStore.set(store, offer);
         return;
@@ -836,7 +837,6 @@ async function showPrices() {
 
     offers = [...cheapestByStore.values()];
 
-    // Las ofertas gratuitas van primero.
     offers.sort((a, b) => {
       if (a.isFree === true && b.isFree !== true) return -1;
       if (b.isFree === true && a.isFree !== true) return 1;
@@ -848,6 +848,14 @@ async function showPrices() {
       return a.priceARS - b.priceARS;
     });
 
+    const storeWarnings = [];
+    if (data.errors?.steam) {
+      storeWarnings.push(`Steam: ${data.errors.steam}`);
+    }
+    if (data.errors?.epic) {
+      storeWarnings.push(`Epic Games: ${data.errors.epic}`);
+    }
+
     if (!offers.length) {
       storeResults.innerHTML = `
         <div class="comparison">
@@ -855,6 +863,7 @@ async function showPrices() {
             No encontramos ofertas para este videojuego.
             Puede que la tienda no lo tenga disponible
             en Argentina o que no haya devuelto un precio.
+            ${storeWarnings.length ? `<br><small>${storeWarnings.join(" · ")}</small>` : ""}
           </div>
         </div>
       `;
@@ -877,10 +886,10 @@ async function showPrices() {
               ? `Referencia de conversión: 1 USD = ${Number(data.exchangeRate).toFixed(2)} ARS.`
               : 'No se pudo obtener la cotización; algunas ofertas pueden no ordenarse correctamente.'
           }
+          ${storeWarnings.length ? `<br>Aviso de consulta: ${storeWarnings.join(" · ")}.` : ""}
         </div>
       </div>
     `;
-
   } catch (error) {
     if (requestId !== priceRequestNumber) return;
 
