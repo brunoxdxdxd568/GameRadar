@@ -4,352 +4,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111310">
-
-<title>Game Radar — Comparador de precios</title>
+<title>Game Price Comparator</title>
 
 <style>
 :root {
-    --bg: #111310;
-    --surface: #191c18;
-    --card: #20241e;
-    --border: #30352c;
-    --text: #f1f0e8;
-    --muted: #999d91;
-    --accent: #c5f467;
+  --bg: #F3F0E7;
+  --text: #17251E;
+  --green: #315C43;
+  --orange: #E87945;
+  --card: #FFFFFF;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  padding: 30px 7%;
 }
 
-/* HEADER */
-
 header {
-    height: 76px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 35px;
+  border-bottom: 1px solid #d6d2c8;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: -1.5px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
 .logo span {
-    color: var(--accent);
+  color: var(--orange);
 }
-
-.header-right {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* MAIN */
 
 main {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 85px 25px;
-}
-
-.intro {
-    margin-bottom: 45px;
-}
-
-.eyebrow {
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
+  max-width: 850px;
+  margin: 90px auto;
 }
 
 h1 {
-    font-size: clamp(38px, 6vw, 68px);
-    letter-spacing: -3px;
-    line-height: 1.05;
-    max-width: 750px;
-}
-
-h1 span {
-    color: var(--accent);
+  font-size: clamp(38px, 7vw, 65px);
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin-bottom: 18px;
 }
 
 .subtitle {
-    color: var(--muted);
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.7;
+  color: #77786F;
+  margin-bottom: 35px;
 }
 
-/* SEARCH */
-
-.search-area {
-    display: flex;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 6px;
-    margin-bottom: 18px;
+.search {
+  display: flex;
+  background: white;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid #dedbd2;
+  margin-bottom: 35px;
 }
 
-.search-area input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text);
-    font-size: 15px;
-    padding: 17px;
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 15px;
+  font-size: 16px;
 }
 
-.search-area input::placeholder {
-    color: #777c70;
+.search button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0 25px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.search-area button {
-    border: none;
-    background: var(--accent);
-    color: #151810;
-    padding: 0 30px;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: .2s;
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-
-.search-area button:hover {
-    background: #a9d64e;
-}
-
-/* FILTERS */
-
-.filters {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 55px;
-    gap: 15px;
-}
-
-.filters label {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.filters select {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 10px 14px;
-    outline: none;
-}
-
-/* RESULTS */
-
-.section-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 17px;
-}
-
-.section-title h2 {
-    font-size: 16px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.section-title span {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* STORES */
 
 .store {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 25px 20px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    gap: 15px;
-    transition: background .2s;
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  gap: 18px;
+  border: 1px solid #e6e3dc;
 }
 
-.store:hover {
-    background: var(--card);
-}
-
-.store-info {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
-.store-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--card);
-    border: 1px solid var(--border);
-    font-size: 18px;
-    font-weight: bold;
+.store img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
 }
 
 .store-name {
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.store-description {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.store-right {
-    display: flex;
-    align-items: center;
-    gap: 22px;
+  flex: 1;
+  font-weight: bold;
 }
 
 .price {
-    color: var(--muted);
-    font-size: 13px;
-    text-align: right;
+  font-size: 19px;
+  font-weight: 800;
 }
 
-.store-link {
-    text-decoration: none;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 11px 16px;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: .2s;
+.discount {
+  color: var(--green);
+  font-size: 13px;
+  margin-top: 5px;
 }
 
-.store-link:hover {
-    background: var(--accent);
-    color: #111310;
+.status {
+  color: #898980;
+  font-size: 13px;
+  margin-top: 20px;
 }
-
-/* BEST PRICE */
-
-.best-price {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    padding: 22px;
-    margin-top: 25px;
-}
-
-.best-price h3 {
-    color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 9px;
-}
-
-.best-price p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-/* EMPTY */
-
-.empty {
-    padding: 35px 20px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-}
-
-.empty h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.empty p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* FOOTER */
 
 footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 7%;
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 11px;
-    gap: 15px;
+  text-align: center;
+  color: #898980;
+  font-size: 12px;
+  margin-top: 60px;
 }
 
-/* MOBILE */
-
-@media (max-width: 650px) {
-    header {
-        padding: 0 20px;
-    }
-
-    main {
-        padding: 60px 18px;
-    }
-
-    h1 {
-        letter-spacing: -2px;
-    }
-
-    .filters {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .search-area button {
-        padding: 0 14px;
-        font-size: 10px;
-    }
-
-    .store {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .store-right {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    footer {
-        flex-direction: column;
-    }
+@media(max-width: 550px) {
+  body { padding: 20px 5%; }
+  main { margin-top: 60px; }
+  .store { padding: 15px; gap: 12px; }
+  .price { font-size: 15px; }
+  .search button { padding: 0 15px; }
 }
 </style>
 </head>
@@ -357,205 +155,105 @@ footer {
 <body>
 
 <header>
-    <div class="logo">GAME <span>RADAR.</span></div>
-    <div class="header-right">GAME PRICE COMPARISON</div>
+  <div class="logo">GAME<span>.</span>COMPARE</div>
+  <div>Argentina / ARS</div>
 </header>
 
 <main>
+  <h1>Encontrá el mejor precio.</h1>
+  <p class="subtitle">
+    Compará precios de videojuegos entre tus tiendas favoritas.
+  </p>
 
-    <section class="intro">
+  <div class="search">
+    <input id="gameInput"
+      type="text"
+      placeholder="Buscá un videojuego...">
+    <button onclick="searchGame()">Buscar</button>
+  </div>
 
-        <div class="eyebrow">THE GAMING PRICE INDEX</div>
+  <div id="results" class="results"></div>
 
-        <h1>
-            Encontrá el mejor precio para tu próximo
-            <span>juego.</span>
-        </h1>
-
-        <p class="subtitle">
-            Compará precios entre las principales tiendas digitales
-            y descubrí dónde comprar más barato.
-        </p>
-
-    </section>
-
-    <section class="search-area">
-
-        <input
-            type="text"
-            id="gameInput"
-            placeholder="Buscá un videojuego..."
-            autocomplete="off"
-        >
-
-        <button onclick="searchGame()">BUSCAR ↗</button>
-
-    </section>
-
-    <section class="filters">
-
-        <label>Comparación de precios</label>
-
-        <select id="country">
-            <option value="AR">Argentina (ARS)</option>
-            <option value="US">Estados Unidos (USD)</option>
-        </select>
-
-    </section>
-
-    <section>
-
-        <div class="section-title">
-            <h2>Tiendas disponibles</h2>
-            <span id="resultName">ESPERANDO BÚSQUEDA</span>
-        </div>
-
-        <div id="results">
-
-            <div class="empty">
-                <h3>¿Qué juego estás buscando?</h3>
-                <p>
-                    Escribí el nombre de un videojuego
-                    para comenzar la comparación.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <div class="best-price">
-
-        <h3>BEST PRICE / MEJOR PRECIO</h3>
-
-        <p id="bestPrice">
-            Los precios aparecerán cuando conectemos
-            las fuentes de datos de las tiendas.
-        </p>
-
-    </div>
-
+  <p id="status" class="status">
+    Escribí el nombre de un videojuego para comenzar.
+  </p>
 </main>
 
 <footer>
-    <span>GAME RADAR. © 2026</span>
-    <span>COMPARÁ. ELEGÍ. AHORRÁ.</span>
+  GAME.COMPARE — Comparador de precios de videojuegos
 </footer>
 
 <script>
+const stores = [
+  {
+    name: "Steam",
+    logo: "https://cdn.simpleicons.org/steam/000000",
+    currency: "USD",
+    price: 20,
+    discount: "Sin descuento",
+    url: "https://store.steampowered.com/"
+  },
+  {
+    name: "Epic Games",
+    logo: "https://cdn.simpleicons.org/epicgames/000000",
+    currency: "USD",
+    price: 15,
+    discount: "Sin descuento",
+    url: "https://store.epicgames.com/"
+  },
+  {
+    name: "Xbox",
+    logo: "https://cdn.simpleicons.org/xbox/107C10",
+    currency: "ARS",
+    price: 15000,
+    discount: "Sin descuento",
+    url: "https://www.xbox.com/es-AR/games"
+  }
+];
 
 function searchGame() {
+  const game = document.getElementById("gameInput").value.trim();
+  const results = document.getElementById("results");
+  const status = document.getElementById("status");
 
-    const game = document.getElementById("gameInput").value.trim();
+  if (!game) {
+    status.textContent = "Escribí el nombre de un videojuego.";
+    return;
+  }
 
-    if (!game) {
-        alert("Escribí el nombre de un videojuego.");
-        return;
-    }
+  // Valores de demostración: todavía no son precios reales.
+  const exchangeRate = 1200;
 
-    const country = document.getElementById("country").value;
-    const query = encodeURIComponent(game);
+  const sorted = [...stores].sort((a, b) => {
+    const priceA = a.currency === "USD"
+      ? a.price * exchangeRate : a.price;
+    const priceB = b.currency === "USD"
+      ? b.price * exchangeRate : b.price;
 
-    const stores = [
+    return priceA - priceB;
+  });
 
-        {
-            name: "Steam",
-            description: "PC GAMING STORE",
-            icon: "S",
-            url: "https://store.steampowered.com/search/?term=" + query
-        },
+  results.innerHTML = sorted.map(store => `
+    <div class="store">
+      <img src="${store.logo}" alt="${store.name}">
+      <div class="store-name">${store.name}</div>
+      <div>
+        <div class="price">
+          ${store.currency === "USD" ? "US$" : "$"}
+          ${store.price.toLocaleString("es-AR")}
+        </div>
+        <div class="discount">${store.discount}</div>
+      </div>
+      <a href="${store.url}" target="_blank"
+         rel="noopener noreferrer">↗</a>
+    </div>
+  `).join("");
 
-        {
-            name: "Epic Games Store",
-            description: "DIGITAL GAME STORE",
-            icon: "E",
-            url: "https://store.epicgames.com/en-US/browse?q=" + query
-        },
-
-        {
-            name: "Xbox",
-            description: "XBOX DIGITAL STORE",
-            icon: "X",
-            url: "https://www.xbox.com/" +
-                (country === "AR" ? "es-AR" : "en-US") +
-                "/search?q=" + query
-        }
-
-    ];
-
-    document.getElementById("resultName").textContent =
-        game.toUpperCase();
-
-    const results = document.getElementById("results");
-
-    results.innerHTML = "";
-
-    stores.forEach(store => {
-
-        const row = document.createElement("div");
-        row.className = "store";
-
-        const info = document.createElement("div");
-        info.className = "store-info";
-
-        const icon = document.createElement("div");
-        icon.className = "store-icon";
-        icon.textContent = store.icon;
-
-        const details = document.createElement("div");
-
-        const name = document.createElement("div");
-        name.className = "store-name";
-        name.textContent = store.name;
-
-        const description = document.createElement("div");
-        description.className = "store-description";
-        description.textContent = store.description;
-
-        details.appendChild(name);
-        details.appendChild(description);
-
-        info.appendChild(icon);
-        info.appendChild(details);
-
-        const right = document.createElement("div");
-        right.className = "store-right";
-
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = "Precio pendiente";
-
-        const link = document.createElement("a");
-        link.className = "store-link";
-        link.href = store.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "VER TIENDA ↗";
-
-        right.appendChild(price);
-        right.appendChild(link);
-
-        row.appendChild(info);
-        row.appendChild(right);
-
-        results.appendChild(row);
-
-    });
-
-    document.getElementById("bestPrice").textContent =
-        "Todavía no hay precios conectados. Estamos preparando la conexión con las tiendas para identificar automáticamente la opción más económica.";
-
+  status.textContent =
+    "Resultados de demostración para: " + game;
 }
-
-document.getElementById("gameInput").addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-        searchGame();
-    }
-
-});
-
 </script>
 
 </body>
 </html>
+
