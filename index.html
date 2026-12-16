@@ -285,6 +285,10 @@ h1 {
   white-space: nowrap;
 }
 
+.price.free {
+  color: #267A48;
+}
+
 .old-price {
   color: #92958d;
   text-decoration: line-through;
@@ -704,6 +708,8 @@ function renderOffer(offer, index) {
 
   if (!config) return "";
 
+  const isFree = offer.isFree === true;
+
   const hasPrice =
     offer.price !== null &&
     offer.price !== undefined &&
@@ -713,6 +719,7 @@ function renderOffer(offer, index) {
   const original = Number(offer.originalPrice);
 
   const hasDiscount =
+    !isFree &&
     hasPrice &&
     Number.isFinite(original) &&
     original > Number(offer.price);
@@ -749,9 +756,11 @@ function renderOffer(offer, index) {
 
       <div class="offer-price">
         ${
-          hasPrice
-            ? `<div class="price">${formatPrice(offer.price, offer.currency)}</div>`
-            : '<div class="price">Sin precio</div>'
+          isFree
+            ? '<div class="price free">GRATIS</div>'
+            : hasPrice
+              ? `<div class="price">${formatPrice(offer.price, offer.currency)}</div>`
+              : '<div class="price">Sin precio</div>'
         }
 
         ${
@@ -807,6 +816,16 @@ async function showPrices() {
         return;
       }
 
+      // Una oferta gratuita tiene prioridad sobre una paga.
+      if (offer.isFree === true && current.isFree !== true) {
+        cheapestByStore.set(store, offer);
+        return;
+      }
+
+      if (current.isFree === true && offer.isFree !== true) {
+        return;
+      }
+
       const a = offer.priceARS;
       const b = current.priceARS;
 
@@ -817,11 +836,15 @@ async function showPrices() {
 
     offers = [...cheapestByStore.values()];
 
-    // Ordenar de menor a mayor usando pesos argentinos.
+    // Las ofertas gratuitas van primero.
     offers.sort((a, b) => {
+      if (a.isFree === true && b.isFree !== true) return -1;
+      if (b.isFree === true && a.isFree !== true) return 1;
+
       if (a.priceARS == null && b.priceARS == null) return 0;
       if (a.priceARS == null) return 1;
       if (b.priceARS == null) return -1;
+
       return a.priceARS - b.priceARS;
     });
 
@@ -844,7 +867,7 @@ async function showPrices() {
           ${gameName}
         </div>
 
-        ${offers.map(renderOffer).join("")}
+        ${offers.map((offer, index) => renderOffer(offer, index)).join("")}
 
         <div class="exchange-info">
           Los precios se muestran en la moneda original.
