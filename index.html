@@ -10,6 +10,7 @@
   --bg: #F3F0E7;
   --dark: #17251E;
   --green: #315C43;
+  --action-green: #267A48;
   --orange: #E87945;
   --yellow: #E8DDAA;
   --white: #FFFFFF;
@@ -27,60 +28,122 @@ body {
 }
 
 header {
-  padding: 22px 7%;
+  position: relative;
+  padding: 18px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: var(--white);
   border-bottom: 1px solid var(--line);
+  z-index: 30;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--dark);
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.menu-button:hover {
+  border-color: var(--dark);
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 900;
   letter-spacing: -1px;
+  cursor: pointer;
 }
 
 .logo span { color: var(--orange); }
 
-.header-label {
-  font-size: 11px;
+.header-section-label {
+  font-size: 12px;
+  font-weight: bold;
   color: var(--muted);
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
+}
+
+.nav-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 5%;
+  width: 260px;
+  background: var(--white);
+  border: 1px solid var(--dark);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(23, 37, 30, 0.16);
+  padding: 8px;
+  z-index: 40;
+}
+
+.nav-drawer.open {
+  display: block;
+}
+
+.nav-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--dark);
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-item:hover {
+  background: #F4F2EB;
+}
+
+.nav-item.active {
+  background: var(--green);
+  color: var(--white);
 }
 
 main {
-  max-width: 1050px;
-  margin: 55px auto;
+  max-width: 1060px;
+  margin: 36px auto 60px;
   padding: 0 20px;
 }
 
-.intro small {
-  color: var(--green);
-  font-weight: bold;
-  letter-spacing: 2px;
+.view {
+  display: none;
 }
 
-h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  line-height: 1.05;
-  margin: 16px 0;
-  letter-spacing: -3px;
-}
-
-.intro p {
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 32px;
+.view.active {
+  display: block;
 }
 
 .search-area {
   position: relative;
-  z-index: 10;
+  z-index: 20;
+  margin-bottom: 28px;
 }
 
 .search-box {
   display: flex;
-  background: white;
+  background: var(--white);
   border: 2px solid var(--dark);
   border-radius: 10px;
   padding: 6px;
@@ -91,25 +154,23 @@ h1 {
   min-width: 0;
   border: none;
   outline: none;
-  padding: 15px;
+  padding: 14px 16px;
   font-size: 16px;
   background: transparent;
   color: var(--dark);
 }
 
-.search-box button,
-.price-button {
+.search-box button {
   border: none;
   background: var(--green);
-  color: white;
-  padding: 0 23px;
+  color: var(--white);
+  padding: 0 22px;
   border-radius: 7px;
   font-weight: bold;
   cursor: pointer;
 }
 
-.search-box button:hover,
-.price-button:hover {
+.search-box button:hover {
   background: var(--dark);
 }
 
@@ -118,30 +179,36 @@ h1 {
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  background: white;
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow-y: auto;
-  max-height: 440px;
-  box-shadow: 0 12px 30px #17251e18;
+  max-height: 420px;
+  box-shadow: 0 12px 30px rgba(23, 37, 30, 0.14);
   display: none;
 }
 
 .suggestion {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 12px;
+  gap: 14px;
+  padding: 11px 14px;
   cursor: pointer;
   border-bottom: 1px solid #eeeae1;
 }
 
-.suggestion:hover { background: #F4F2EB; }
+.suggestion:last-child {
+  border-bottom: none;
+}
+
+.suggestion:hover {
+  background: #F4F2EB;
+}
 
 .suggestion img,
 .suggestion-placeholder {
-  width: 110px;
-  height: 62px;
+  width: 96px;
+  height: 54px;
   object-fit: cover;
   border-radius: 6px;
   background: #e9e6dc;
@@ -152,113 +219,219 @@ h1 {
   display: grid;
   place-items: center;
   color: var(--green);
-  font-size: 23px;
   font-weight: bold;
+  font-size: 20px;
 }
 
-.suggestion-name { font-weight: bold; font-size: 14px; }
-.suggestion-store { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.suggestion-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.suggestion-meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
 
 .suggestion-message {
-  padding: 20px;
+  padding: 18px;
   color: var(--muted);
   font-size: 14px;
 }
 
-.selected-game {
-  display: none;
-  margin-top: 30px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.selected-top {
-  display: flex;
-  gap: 20px;
-  padding: 20px;
-  align-items: center;
-}
-
-.selected-top img {
-  width: 190px;
-  max-width: 38%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.selected-top h2 { margin: 0 0 8px; }
-.selected-top p { color: var(--muted); font-size: 13px; margin: 0; }
-
-.price-button {
-  min-height: 45px;
-  padding: 0 22px;
-  margin: 0 20px 20px;
-}
-
-.results {
-  display: none;
-  margin-top: 38px;
-}
-
-.results-heading {
+.featured-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.featured-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.featured-header span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.game-card {
+  background: var(--white);
+  border: 2px solid var(--dark);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(23, 37, 30, 0.1);
+}
+
+.game-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #e9e6dc;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.game-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.game-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 10px;
+}
+
+.game-card-title {
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.game-card-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-card-from {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.game-card-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--action-green);
+}
+
+.game-card-price.unavailable {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.back-button {
+  border: 1px solid var(--dark);
+  background: var(--white);
+  color: var(--dark);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
   margin-bottom: 18px;
 }
 
-.results-heading h2 {
+.back-button:hover {
+  background: #F4F2EB;
+}
+
+.detail-banner {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.detail-banner img {
+  width: 240px;
+  max-width: 42%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e9e6dc;
+  flex-shrink: 0;
+}
+
+.detail-banner h2 {
+  margin: 0 0 8px;
   font-size: 24px;
+}
+
+.detail-banner p {
   margin: 0;
-}
-
-.results-heading span {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.comparison {
-  background: white;
+.offers-box {
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
 }
 
-.comparison-title {
-  padding: 20px;
+.offers-table-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.8fr auto;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #F8F6F0;
   border-bottom: 1px solid var(--line);
+  font-size: 12px;
   font-weight: bold;
-  font-size: 15px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
 }
 
 .offer-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 15px;
+  grid-template-columns: 1.4fr 1fr 0.8fr auto;
+  gap: 14px;
   align-items: center;
-  padding: 22px 20px;
+  padding: 18px 20px;
   border-bottom: 1px solid var(--line);
 }
 
-.offer-row:last-child { border-bottom: none; }
+.offer-row:last-child {
+  border-bottom: none;
+}
 
 .offer-row.best {
   background: #F3F7F1;
 }
 
-.offer-info {
+.store-cell {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
 .store-logo {
-  width: 43px;
-  height: 43px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -268,665 +441,970 @@ h1 {
   font-size: 15px;
 }
 
-.store-description {
-  color: var(--muted);
+.store-sub {
   font-size: 12px;
-  margin-top: 5px;
+  color: var(--muted);
+  margin-top: 3px;
 }
 
-.offer-price {
-  text-align: right;
+.best-tag {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--dark);
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 7px;
+  border-radius: 4px;
+  margin-bottom: 4px;
 }
 
-.price {
-  font-size: 23px;
+.offer-price-val {
+  font-size: 20px;
   font-weight: 900;
+}
+
+.offer-price-val.free {
+  color: var(--action-green);
+}
+
+.offer-old-val {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-top: 3px;
+}
+
+.discount-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  background: #ECEAE2;
+  color: var(--dark);
+}
+
+.discount-badge.has-discount {
+  background: #E4F4EA;
+  color: var(--action-green);
+}
+
+.official-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--action-green);
+  color: var(--white);
+  text-decoration: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
   white-space: nowrap;
 }
 
-.price.free {
-  color: #267A48;
+.official-btn:hover {
+  background: var(--dark);
 }
 
-.old-price {
-  color: #92958d;
-  text-decoration: line-through;
+.no-link {
   font-size: 12px;
-  margin-top: 5px;
+  color: var(--muted);
 }
 
-.discount {
-  display: inline-block;
-  background: var(--yellow);
-  padding: 5px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: bold;
-  margin-top: 6px;
+.pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #F8F6F0;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.offer-link {
-  display: inline-block;
-  background: #267A48;
-  color: white;
-  text-decoration: none;
-  padding: 11px 17px;
+.page-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.page-btn {
+  border: 1px solid var(--dark);
+  background: var(--white);
+  color: var(--dark);
+  padding: 7px 12px;
   border-radius: 6px;
   font-weight: bold;
   font-size: 12px;
-  margin-top: 10px;
-  transition: background .2s;
+  cursor: pointer;
 }
 
-.offer-link:hover { background: #17251E; }
-
-.best-label {
-  display: inline-block;
-  color: #267A48;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 6px;
+.page-btn.active,
+.page-btn:hover {
+  background: var(--green);
+  color: var(--white);
+  border-color: var(--green);
 }
 
-.no-offers {
-  padding: 25px;
+.info-note {
+  padding: 14px 20px;
+  background: #F8F6F0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.state-box {
+  padding: 24px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
 }
 
-.exchange-info {
-  padding: 13px 20px;
-  background: #F8F6F0;
+/* Calculadora de impuestos */
+.tax-card {
+  background: var(--white);
+  border: 2px solid var(--dark);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.tax-card h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.tax-card p {
+  margin: 0 0 20px;
   color: var(--muted);
-  font-size: 11px;
-  border-top: 1px solid var(--line);
+  font-size: 14px;
   line-height: 1.5;
 }
 
-.message {
-  color: var(--muted);
-  padding: 18px 5px;
-  font-size: 14px;
+.tax-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tax-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(--dark);
+}
+
+.tax-field input,
+.tax-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--dark);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+.tax-platform-list {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tax-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.tax-row:last-child {
+  border-bottom: none;
+}
+
+.tax-platform-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tax-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.tax-total {
+  text-align: right;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--action-green);
 }
 
 footer {
   text-align: center;
-  padding: 35px 15px;
+  padding: 28px 16px;
   color: var(--muted);
   font-size: 12px;
   border-top: 1px solid var(--line);
-  margin-top: 80px;
+  margin-top: 60px;
 }
 
-@media(max-width:600px) {
-  header { padding: 18px 5%; }
-  main { margin-top: 35px; }
-  .header-label { display: none; }
-  .search-box button { padding: 0 14px; }
+@media (max-width: 820px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-  .selected-top { align-items: flex-start; }
-  .selected-top img { width: 115px; }
+  .offers-table-head {
+    display: none;
+  }
 
   .offer-row {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
   }
 
-  .offer-price { text-align: left; }
-  .price { font-size: 22px; }
+  .tax-controls,
+  .tax-row {
+    grid-template-columns: 1fr;
+  }
 
-  .suggestion img,
-  .suggestion-placeholder {
-    width: 85px;
-    height: 52px;
+  .tax-total {
+    text-align: left;
+  }
+}
+
+@media (max-width: 540px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-banner img {
+    width: 100%;
+    max-width: 100%;
   }
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">GAME<span>RADAR</span></div>
-  <div class="header-label">COMPARADOR DE VIDEOJUEGOS</div>
+  <div class="header-left">
+    <button class="menu-button" id="menuButton" aria-label="Abrir menú">&#9776;</button>
+    <div class="logo" id="brandLogo">GAME<span>RADAR</span></div>
+  </div>
+  <div class="header-section-label" id="sectionLabel">Comparador de juegos</div>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <button class="nav-item active" data-view="comparatorView">
+      <span>Comparador de juegos</span>
+      <span>&#10003;</span>
+    </button>
+    <button class="nav-item" data-view="taxView">
+      <span>Calculadora de impuestos</span>
+      <span>&#8594;</span>
+    </button>
+  </nav>
 </header>
 
 <main>
-
-<section class="intro">
-  <small>ENCONTRÁ EL MEJOR PRECIO</small>
-  <h1>Tu próximo juego,<br>al mejor precio.</h1>
-  <p>Buscá un videojuego y compará sus precios entre distintas tiendas.</p>
-</section>
-
-<section class="search-area">
-  <div class="search-box">
-    <input id="searchInput"
-      type="text"
-      placeholder="Buscá un videojuego..."
-      autocomplete="off">
-    <button id="searchButton">Buscar</button>
-  </div>
-
-  <div class="suggestions" id="suggestions"></div>
-</section>
-
-<section class="selected-game" id="selectedGame">
-  <div class="selected-top">
-    <img id="selectedImage" alt="Portada del videojuego">
-    <div>
-      <h2 id="selectedName"></h2>
-      <p id="selectedStore">Videojuego seleccionado</p>
+  <!-- VISTA 1: COMPARADOR DE JUEGOS -->
+  <section class="view active" id="comparatorView">
+    <div class="search-area" id="searchArea">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Buscar juego..." autocomplete="off">
+        <button id="searchButton">Buscar</button>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
     </div>
-  </div>
-  <button class="price-button" id="priceButton">Ver precios</button>
-</section>
 
-<section class="results" id="results">
-  <div class="results-heading">
-    <h2>Comparación de precios</h2>
-    <span>Menor a mayor</span>
-  </div>
-  <div id="storeResults"></div>
-</section>
+    <div id="catalogHome">
+      <div class="featured-header">
+        <h2>Juegos destacados</h2>
+        <span>Tocá un juego para ver precios y tiendas</span>
+      </div>
+      <div class="games-grid" id="featuredGrid"></div>
+    </div>
 
-<div class="message" id="message"></div>
+    <div id="gameDetail" style="display: none;">
+      <button class="back-button" id="backButton">&#8592; Volver a los juegos</button>
+      <div class="detail-banner">
+        <img id="detailImage" alt="Portada del juego">
+        <div>
+          <h2 id="detailTitle"></h2>
+          <p id="detailSubtitle">Ofertas encontradas en tiendas</p>
+        </div>
+      </div>
+      <div class="offers-box" id="offersBox"></div>
+    </div>
+  </section>
 
+  <!-- VISTA 2: CALCULADORA DE IMPUESTOS -->
+  <section class="view" id="taxView">
+    <div class="tax-card">
+      <h2>Calculadora de impuestos</h2>
+      <p>
+        Calculá el total aproximado con tarjeta en Argentina para compras digitales de juegos
+        (IVA 21% + IIBB según provincia, sin percepción de Ganancias en videojuegos).
+      </p>
+
+      <div class="tax-controls">
+        <div class="tax-field">
+          <label for="taxPriceInput">Precio base del juego</label>
+          <input id="taxPriceInput" type="number" min="0" step="0.01" placeholder="Ej: 14.99 o 15000">
+        </div>
+
+        <div class="tax-field">
+          <label for="taxCurrencySelect">Moneda del precio ingresado</label>
+          <select id="taxCurrencySelect">
+            <option value="USD">Dólares (USD)</option>
+            <option value="ARS">Pesos argentinos (ARS)</option>
+          </select>
+        </div>
+
+        <div class="tax-field">
+          <label for="taxProvinceSelect">Provincia (IIBB)</label>
+          <select id="taxProvinceSelect">
+            <option value="0.02">CABA / Buenos Aires (2%)</option>
+            <option value="0.03">Córdoba (3%)</option>
+            <option value="0.035">Santa Fe (3,5%)</option>
+            <option value="0.02">Otra / General (2%)</option>
+          </select>
+        </div>
+
+        <div class="tax-field">
+          <label for="taxRateInput">Referencia USD a ARS (opcional)</label>
+          <input id="taxRateInput" type="number" min="1" step="0.01" placeholder="Se toma de la API si está disponible">
+        </div>
+      </div>
+
+      <div class="tax-platform-list" id="taxResults"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  GAMERADAR · Los precios pueden cambiar según la tienda.
+  GAMERADAR · Los precios y recargos pueden variar según la tienda y la entidad emisora de tu tarjeta.
 </footer>
 
 <script>
-const API =
-  "https://game-compare-api.brunoxdxdxd568.workers.dev";
+const API = "https://game-compare-api.brunoxdxdxd568.workers.dev";
 
-const searchInput = document.getElementById("searchInput");
-const searchButton = document.getElementById("searchButton");
-const suggestions = document.getElementById("suggestions");
-const selectedGame = document.getElementById("selectedGame");
-const selectedImage = document.getElementById("selectedImage");
-const selectedName = document.getElementById("selectedName");
-const selectedStore = document.getElementById("selectedStore");
-const priceButton = document.getElementById("priceButton");
-const results = document.getElementById("results");
-const storeResults = document.getElementById("storeResults");
-const message = document.getElementById("message");
+const FEATURED_TITLES = [
+  "Grand Theft Auto V",
+  "Red Dead Redemption 2",
+  "Forza Horizon 5",
+  "Cyberpunk 2077",
+  "Elden Ring",
+  "Hogwarts Legacy"
+];
 
-const stores = {
+const TAX_PLATFORMS = [
+  { key: "steam", badge: "S", name: "Steam", note: "Precio en USD + impuestos tarjeta local" },
+  { key: "epic", badge: "E", name: "Epic Games", note: "Precio en USD + impuestos tarjeta local" },
+  { key: "xbox", badge: "X", name: "Xbox", note: "Tienda regional / impuestos tarjeta local" },
+  { key: "ps5", badge: "PS5", name: "PS5", note: "PlayStation Store + impuestos tarjeta local" },
+  { key: "nintendo", badge: "N", name: "Nintendo", note: "Nintendo eShop + impuestos tarjeta local" }
+];
+
+const storeMeta = {
   "Steam": {
     logo: "https://cdn.simpleicons.org/steam/000000",
-    description: "Steam Store"
+    label: "Steam Store"
   },
   "Epic Games": {
     logo: "https://cdn.simpleicons.org/epicgames/000000",
-    description: "Epic Games Store"
+    label: "Epic Games Store"
   }
 };
 
-let timer = null;
-let requestNumber = 0;
-let priceRequestNumber = 0;
-let chosenGame = null;
+const menuButton = document.getElementById("menuButton");
+const navDrawer = document.getElementById("navDrawer");
+const brandLogo = document.getElementById("brandLogo");
+const sectionLabel = document.getElementById("sectionLabel");
+const comparatorView = document.getElementById("comparatorView");
+const taxView = document.getElementById("taxView");
 
-function normalizeText(text) {
-  return String(text || "")
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const suggestionsEl = document.getElementById("suggestions");
+const catalogHome = document.getElementById("catalogHome");
+const featuredGrid = document.getElementById("featuredGrid");
+const gameDetail = document.getElementById("gameDetail");
+const backButton = document.getElementById("backButton");
+const detailImage = document.getElementById("detailImage");
+const detailTitle = document.getElementById("detailTitle");
+const detailSubtitle = document.getElementById("detailSubtitle");
+const offersBox = document.getElementById("offersBox");
+
+const taxPriceInput = document.getElementById("taxPriceInput");
+const taxCurrencySelect = document.getElementById("taxCurrencySelect");
+const taxProvinceSelect = document.getElementById("taxProvinceSelect");
+const taxRateInput = document.getElementById("taxRateInput");
+const taxResults = document.getElementById("taxResults");
+
+let latestExchangeRate = null;
+let searchTimer = null;
+let searchReqId = 0;
+let detailReqId = 0;
+let currentOffersList = [];
+let currentPage = 1;
+const OFFERS_PER_PAGE = 5;
+
+function normalizeText(str) {
+  return String(str || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 ]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-function getAllGames(data) {
-  return [
-    ...(data.steam || []),
-    ...(data.epic || [])
-  ];
-}
+function switchView(viewId) {
+  const isTax = viewId === "taxView";
+  comparatorView.classList.toggle("active", !isTax);
+  taxView.classList.toggle("active", isTax);
+  sectionLabel.textContent = isTax ? "Calculadora de impuestos" : "Comparador de juegos";
 
-function getGameImage(game) {
-  return game.logo || game.cover || game.image || game.header || "";
-}
-
-function uniqueGames(games) {
-  const seen = new Map();
-
-  games.forEach(game => {
-    if (!game.name) return;
-
-    const key = `${normalizeText(game.name)}::${normalizeText(game.store || "")}`;
-
-    if (!seen.has(key)) {
-      seen.set(key, game);
-    }
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewId);
   });
 
-  return [...seen.values()];
-}
-
-async function fetchGames(query) {
-  const response = await fetch(
-    `${API}/search?game=${encodeURIComponent(query)}`,
-    { cache: "no-store" }
-  );
-
-  if (!response.ok) {
-    throw new Error("Error al consultar el servidor");
+  navDrawer.classList.remove("open");
+  if (isTax) {
+    renderTaxCalculator();
   }
-
-  return response.json();
 }
 
-function hideSuggestions() {
-  suggestions.style.display = "none";
+function showHomeCatalog() {
+  detailReqId++;
+  gameDetail.style.display = "none";
+  catalogHome.style.display = "block";
 }
 
-function showSuggestionMessage(text) {
-  suggestions.innerHTML = "";
-
-  const div = document.createElement("div");
-  div.className = "suggestion-message";
-  div.textContent = text;
-
-  suggestions.appendChild(div);
-  suggestions.style.display = "block";
-}
-
-function renderSuggestions(games) {
-  suggestions.innerHTML = "";
-
-  const matching = uniqueGames(games);
-
-  if (!matching.length) {
-    showSuggestionMessage("No se encontraron videojuegos.");
-    return;
-  }
-
-  matching.slice(0, 12).forEach(game => {
-    const item = document.createElement("div");
-    item.className = "suggestion";
-
-    const imageUrl = getGameImage(game);
-
-    let visual;
-
-    if (imageUrl) {
-      visual = document.createElement("img");
-      visual.src = imageUrl;
-      visual.alt = "";
-
-      visual.onerror = () => {
-        const placeholder = document.createElement("div");
-        placeholder.className = "suggestion-placeholder";
-        placeholder.textContent = "G";
-        visual.replaceWith(placeholder);
-      };
-    } else {
-      visual = document.createElement("div");
-      visual.className = "suggestion-placeholder";
-      visual.textContent = "G";
-    }
-
-    const info = document.createElement("div");
-
-    const name = document.createElement("div");
-    name.className = "suggestion-name";
-    name.textContent = game.name;
-
-    const store = document.createElement("div");
-    store.className = "suggestion-store";
-    store.textContent = game.store ? `Disponible en ${game.store}` : "Videojuego";
-
-    info.append(name, store);
-    item.append(visual, info);
-
-    item.addEventListener("click", () => selectGame(game));
-
-    suggestions.appendChild(item);
+async function apiSearch(query) {
+  const res = await fetch(`${API}/search?game=${encodeURIComponent(query)}`, {
+    cache: "no-store"
   });
-
-  suggestions.style.display = "block";
-}
-
-async function autocomplete() {
-  const query = searchInput.value.trim();
-
-  clearTimeout(timer);
-
-  const requestId = ++requestNumber;
-
-  chosenGame = null;
-  selectedGame.style.display = "none";
-  results.style.display = "none";
-  message.textContent = "";
-
-  if (normalizeText(query).length < 2) {
-    hideSuggestions();
-    return;
+  if (!res.ok) {
+    throw new Error("Error HTTP " + res.status);
   }
-
-  showSuggestionMessage("Buscando videojuegos...");
-
-  timer = setTimeout(async () => {
-    try {
-      const data = await fetchGames(query);
-
-      if (requestId !== requestNumber) return;
-
-      renderSuggestions(getAllGames(data));
-    } catch (error) {
-      if (requestId !== requestNumber) return;
-
-      showSuggestionMessage(
-        "No se pudo conectar con el servidor."
-      );
+  const data = await res.json();
+  if (Number.isFinite(Number(data.exchangeRate)) && Number(data.exchangeRate) > 0) {
+    latestExchangeRate = Number(data.exchangeRate);
+    if (!taxRateInput.value) {
+      taxRateInput.placeholder = `API: ${latestExchangeRate.toFixed(2)} ARS`;
     }
-  }, 350);
-}
-
-function selectGame(game) {
-  chosenGame = game;
-
-  requestNumber++;
-  priceRequestNumber++;
-
-  clearTimeout(timer);
-
-  searchInput.value = game.name;
-  selectedName.textContent = game.name;
-  selectedStore.textContent = game.store
-    ? `Seleccionado desde ${game.store}`
-    : "Videojuego seleccionado";
-
-  const imageUrl = getGameImage(game);
-
-  if (imageUrl) {
-    selectedImage.src = imageUrl;
-    selectedImage.style.display = "block";
-  } else {
-    selectedImage.removeAttribute("src");
-    selectedImage.style.display = "none";
   }
-
-  selectedGame.style.display = "block";
-  results.style.display = "none";
-
-  hideSuggestions();
-  message.textContent = "";
+  return data;
 }
 
-function formatPrice(value, currency) {
-  if (
-    value === null ||
-    value === undefined ||
-    !currency ||
-    !Number.isFinite(Number(value))
-  ) {
+function formatMoney(amount, currency) {
+  if (amount === null || amount === undefined || !Number.isFinite(Number(amount)) || !currency) {
     return "Sin precio";
   }
-
   try {
     return new Intl.NumberFormat("es-AR", {
       style: "currency",
       currency
-    }).format(Number(value));
+    }).format(Number(amount));
   } catch {
-    return `${currency} ${value}`;
+    return `${currency} ${Number(amount).toFixed(2)}`;
   }
 }
 
-function validGameUrl(url, store) {
-  if (!url) return false;
+function getCheapestSummary(offers) {
+  if (!Array.isArray(offers) || !offers.length) {
+    return { text: "Precio no disponible", isUnavailable: true };
+  }
 
+  const freeOffer = offers.find(o => o.isFree === true);
+  if (freeOffer) {
+    return { text: "GRATIS", isUnavailable: false };
+  }
+
+  const priced = offers.filter(
+    o => o.priceARS !== null && o.priceARS !== undefined && Number.isFinite(Number(o.priceARS))
+  );
+
+  if (!priced.length) {
+    return { text: "Precio no disponible", isUnavailable: true };
+  }
+
+  priced.sort((a, b) => Number(a.priceARS) - Number(b.priceARS));
+  const best = priced[0];
+  return {
+    text: formatMoney(best.price, best.currency),
+    isUnavailable: false
+  };
+}
+
+async function loadFeaturedGames() {
+  featuredGrid.innerHTML = `<div class="state-box">Cargando juegos destacados...</div>`;
+
+  const cardsData = await Promise.all(
+    FEATURED_TITLES.map(async title => {
+      try {
+        const data = await apiSearch(title);
+        const offers = Array.isArray(data.offers) ? data.offers : [];
+        const firstWithLogo = offers.find(o => o.logo);
+        const summary = getCheapestSummary(offers);
+        return {
+          title,
+          image: firstWithLogo ? firstWithLogo.logo : "",
+          priceText: summary.text,
+          isUnavailable: summary.isUnavailable
+        };
+      } catch {
+        return {
+          title,
+          image: "",
+          priceText: "Precio no disponible",
+          isUnavailable: true
+        };
+      }
+    })
+  );
+
+  featuredGrid.innerHTML = "";
+  cardsData.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "game-card";
+
+    const media = document.createElement("div");
+    media.className = "game-card-media";
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.title;
+      img.onerror = () => img.remove();
+      media.appendChild(img);
+    }
+
+    const body = document.createElement("div");
+    body.className = "game-card-body";
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "game-card-title";
+    titleEl.textContent = item.title;
+
+    const priceRow = document.createElement("div");
+    priceRow.className = "game-card-price-row";
+
+    if (!item.isUnavailable && item.priceText !== "GRATIS") {
+      const fromEl = document.createElement("span");
+      fromEl.className = "game-card-from";
+      fromEl.textContent = "Desde";
+      priceRow.appendChild(fromEl);
+    }
+
+    const priceEl = document.createElement("span");
+    priceEl.className = `game-card-price ${item.isUnavailable ? "unavailable" : ""}`;
+    priceEl.textContent = item.priceText;
+    priceRow.appendChild(priceEl);
+
+    body.append(titleEl, priceRow);
+    card.append(media, body);
+
+    card.addEventListener("click", () => {
+      openGameDetail(item.title, item.image);
+    });
+
+    featuredGrid.appendChild(card);
+  });
+}
+
+function hideSuggestions() {
+  suggestionsEl.style.display = "none";
+}
+
+function showSuggestionMessage(msg) {
+  suggestionsEl.innerHTML = "";
+  const div = document.createElement("div");
+  div.className = "suggestion-message";
+  div.textContent = msg;
+  suggestionsEl.appendChild(div);
+  suggestionsEl.style.display = "block";
+}
+
+function renderSuggestions(games) {
+  suggestionsEl.innerHTML = "";
+  const map = new Map();
+
+  games.forEach(g => {
+    if (!g || !g.name) return;
+    const key = `${normalizeText(g.name)}::${normalizeText(g.store || "")}`;
+    if (!map.has(key)) {
+      map.set(key, g);
+    }
+  });
+
+  const unique = [...map.values()].slice(0, 10);
+  if (!unique.length) {
+    showSuggestionMessage("No se encontraron juegos con esa búsqueda.");
+    return;
+  }
+
+  unique.forEach(game => {
+    const row = document.createElement("div");
+    row.className = "suggestion";
+
+    if (game.logo) {
+      const img = document.createElement("img");
+      img.src = game.logo;
+      img.alt = game.name;
+      img.onerror = () => {
+        const ph = document.createElement("div");
+        ph.className = "suggestion-placeholder";
+        ph.textContent = "G";
+        img.replaceWith(ph);
+      };
+      row.appendChild(img);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "suggestion-placeholder";
+      ph.textContent = "G";
+      row.appendChild(ph);
+    }
+
+    const info = document.createElement("div");
+    const nameEl = document.createElement("div");
+    nameEl.className = "suggestion-name";
+    nameEl.textContent = game.name;
+
+    const metaEl = document.createElement("div");
+    metaEl.className = "suggestion-meta";
+    metaEl.textContent = game.store ? `Tienda: ${game.store}` : "Videojuego";
+
+    info.append(nameEl, metaEl);
+    row.appendChild(info);
+
+    row.addEventListener("click", () => {
+      searchInput.value = game.name;
+      hideSuggestions();
+      openGameDetail(game.name, game.logo || "");
+    });
+
+    suggestionsEl.appendChild(row);
+  });
+
+  suggestionsEl.style.display = "block";
+}
+
+function triggerAutocomplete() {
+  const q = searchInput.value.trim();
+  clearTimeout(searchTimer);
+  const reqId = ++searchReqId;
+
+  if (normalizeText(q).length < 2) {
+    hideSuggestions();
+    return;
+  }
+
+  showSuggestionMessage("Buscando...");
+  searchTimer = setTimeout(async () => {
+    try {
+      const data = await apiSearch(q);
+      if (reqId !== searchReqId) return;
+      const combined = [...(data.steam || []), ...(data.epic || [])];
+      renderSuggestions(combined);
+    } catch {
+      if (reqId !== searchReqId) return;
+      showSuggestionMessage("No se pudo consultar el servidor.");
+    }
+  }, 300);
+}
+
+function isValidStoreUrl(url, store) {
+  if (!url) return false;
   try {
     const parsed = new URL(url);
-
     if (parsed.protocol !== "https:") return false;
-
     const host = parsed.hostname.toLowerCase();
-
     if (store === "Steam") {
-      return host.endsWith("steampowered.com") &&
-        /^\/app\/\d+/.test(parsed.pathname);
+      return host.endsWith("steampowered.com") && /^\/app\/\d+/.test(parsed.pathname);
     }
-
     if (store === "Epic Games") {
-      return host.endsWith("epicgames.com") &&
-        parsed.pathname.includes("/p/");
+      return host.endsWith("epicgames.com") && parsed.pathname.includes("/p/");
     }
-
     return false;
   } catch {
     return false;
   }
 }
 
-function renderOffer(offer, index) {
-  const store = offer.store;
-  const config = stores[store];
+function renderOffersPage(page) {
+  currentPage = page;
+  const totalPages = Math.max(1, Math.ceil(currentOffersList.length / OFFERS_PER_PAGE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const start = (safePage - 1) * OFFERS_PER_PAGE;
+  const slice = currentOffersList.slice(start, start + OFFERS_PER_PAGE);
 
-  if (!config) return "";
+  const rowsHtml = slice.map((offer, idx) => {
+    const globalIdx = start + idx;
+    const meta = storeMeta[offer.store] || { logo: "", label: offer.store };
+    const isFree = offer.isFree === true;
+    const hasPrice =
+      offer.price !== null &&
+      offer.price !== undefined &&
+      Number.isFinite(Number(offer.price)) &&
+      Boolean(offer.currency);
 
-  const isFree = offer.isFree === true;
+    const orig = Number(offer.originalPrice);
+    const hasOrig = !isFree && hasPrice && Number.isFinite(orig) && orig > Number(offer.price);
+    let disc = Number(offer.discount || 0);
+    if (hasOrig && (!Number.isFinite(disc) || disc <= 0)) {
+      disc = Math.round((1 - Number(offer.price) / orig) * 100);
+    }
 
-  const hasPrice =
-    offer.price !== null &&
-    offer.price !== undefined &&
-    Number.isFinite(Number(offer.price)) &&
-    Boolean(offer.currency);
+    const validUrl = isValidStoreUrl(offer.url, offer.store) ? offer.url : null;
+    const isBest = globalIdx === 0 && (isFree || hasPrice);
 
-  const original = Number(offer.originalPrice);
-
-  const hasDiscount =
-    !isFree &&
-    hasPrice &&
-    Number.isFinite(original) &&
-    original > Number(offer.price);
-
-  let discount = Number(offer.discount);
-
-  if (hasDiscount && (!Number.isFinite(discount) || discount <= 0)) {
-    discount = Math.round(
-      (1 - Number(offer.price) / original) * 100
-    );
-  }
-
-  const url = validGameUrl(offer.url, store)
-    ? offer.url
-    : null;
-
-  return `
-    <div class="offer-row ${index === 0 ? "best" : ""}">
-
-      <div class="offer-info">
-        <img class="store-logo"
-          src="${config.logo}"
-          alt="${store}">
+    return `
+      <div class="offer-row ${isBest ? "best" : ""}">
+        <div class="store-cell">
+          ${meta.logo ? `<img class="store-logo" src="${meta.logo}" alt="${offer.store}">` : ""}
+          <div>
+            ${isBest ? `<span class="best-tag">MEJOR PRECIO</span>` : ""}
+            <div class="store-name">${offer.store}</div>
+            <div class="store-sub">${meta.label} · ${offer.name || ""}</div>
+          </div>
+        </div>
 
         <div>
-          ${index === 0
-            ? '<div class="best-label">MEJOR PRECIO</div>'
-            : ''
+          ${
+            isFree
+              ? `<div class="offer-price-val free">GRATIS</div>`
+              : hasPrice
+                ? `<div class="offer-price-val">${formatMoney(offer.price, offer.currency)}</div>`
+                : `<div class="offer-price-val">Sin precio</div>`
           }
-          <div class="store-name">${store}</div>
-          <div class="store-description">${config.description} · ${offer.name || ""}</div>
+          ${hasOrig ? `<div class="offer-old-val">${formatMoney(orig, offer.currency)}</div>` : ""}
+        </div>
+
+        <div>
+          <span class="discount-badge ${disc > 0 ? "has-discount" : ""}">
+            ${disc > 0 ? `-${disc}%` : "0%"}
+          </span>
+        </div>
+
+        <div>
+          ${
+            validUrl
+              ? `<a class="official-btn" href="${validUrl}" target="_blank" rel="noopener noreferrer">Sitio Oficial &#8599;</a>`
+              : `<span class="no-link">Enlace no disponible</span>`
+          }
         </div>
       </div>
+    `;
+  }).join("");
 
-      <div class="offer-price">
-        ${
-          isFree
-            ? '<div class="price free">GRATIS</div>'
-            : hasPrice
-              ? `<div class="price">${formatPrice(offer.price, offer.currency)}</div>`
-              : '<div class="price">Sin precio</div>'
-        }
-
-        ${
-          hasDiscount
-            ? `<div class="old-price">${formatPrice(original, offer.currency)}</div>
-               <div class="discount">-${discount}%</div>`
-            : ''
-        }
-
-        ${
-          url
-            ? `<div><a class="offer-link"
-                 href="${url}"
-                 target="_blank"
-                 rel="noopener noreferrer">↗ Ver oferta</a></div>`
-            : '<div class="store-description">Enlace no disponible</div>'
-        }
+  let paginationHtml = "";
+  if (totalPages > 1) {
+    let btns = "";
+    for (let p = 1; p <= totalPages; p++) {
+      btns += `<button class="page-btn ${p === safePage ? "active" : ""}" data-page="${p}">${p}</button>`;
+    }
+    paginationHtml = `
+      <div class="pagination-bar">
+        <span class="store-sub">Página ${safePage} de ${totalPages}</span>
+        <div class="page-buttons">${btns}</div>
       </div>
+    `;
+  }
+
+  offersBox.innerHTML = `
+    <div class="offers-table-head">
+      <div>Tienda</div>
+      <div>Precio</div>
+      <div>Descuento</div>
+      <div>Enlace</div>
     </div>
+    ${rowsHtml}
+    ${paginationHtml}
   `;
+
+  offersBox.querySelectorAll(".page-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderOffersPage(Number(btn.dataset.page));
+    });
+  });
 }
 
-async function showPrices() {
-  if (!chosenGame) return;
+async function openGameDetail(title, fallbackImage) {
+  switchView("comparatorView");
+  hideSuggestions();
+  catalogHome.style.display = "none";
+  gameDetail.style.display = "block";
 
-  const gameName = chosenGame.name;
-  const requestId = ++priceRequestNumber;
+  detailTitle.textContent = title;
+  detailSubtitle.textContent = "Consultando tiendas...";
+  if (fallbackImage) {
+    detailImage.src = fallbackImage;
+    detailImage.style.display = "block";
+  } else {
+    detailImage.removeAttribute("src");
+    detailImage.style.display = "none";
+  }
 
-  results.style.display = "block";
-
-  storeResults.innerHTML =
-    '<div class="no-offers">Consultando los precios de las tiendas...</div>';
+  offersBox.innerHTML = `<div class="state-box">Buscando ofertas disponibles...</div>`;
+  const reqId = ++detailReqId;
 
   try {
-    const data = await fetchGames(gameName);
+    const data = await apiSearch(title);
+    if (reqId !== detailReqId) return;
 
-    if (requestId !== priceRequestNumber) return;
-
-    let offers = data.offers || [];
-
-    const cheapestByStore = new Map();
-
-    offers.forEach(offer => {
-      const store = offer.store;
-
-      if (!stores[store]) return;
-
-      const current = cheapestByStore.get(store);
-
-      if (!current) {
-        cheapestByStore.set(store, offer);
-        return;
-      }
-
-      if (offer.isFree === true && current.isFree !== true) {
-        cheapestByStore.set(store, offer);
-        return;
-      }
-
-      if (current.isFree === true && offer.isFree !== true) {
-        return;
-      }
-
-      const a = offer.priceARS;
-      const b = current.priceARS;
-
-      if (a != null && (b == null || a < b)) {
-        cheapestByStore.set(store, offer);
-      }
-    });
-
-    offers = [...cheapestByStore.values()];
-
-    offers.sort((a, b) => {
-      if (a.isFree === true && b.isFree !== true) return -1;
-      if (b.isFree === true && a.isFree !== true) return 1;
-
-      if (a.priceARS == null && b.priceARS == null) return 0;
-      if (a.priceARS == null) return 1;
-      if (b.priceARS == null) return -1;
-
-      return a.priceARS - b.priceARS;
-    });
-
-    const storeWarnings = [];
-    if (data.errors?.steam) {
-      storeWarnings.push(`Steam: ${data.errors.steam}`);
+    const offers = Array.isArray(data.offers) ? data.offers.filter(o => storeMeta[o.store]) : [];
+    const imgWithLogo = offers.find(o => o.logo)?.logo || fallbackImage;
+    if (imgWithLogo) {
+      detailImage.src = imgWithLogo;
+      detailImage.style.display = "block";
     }
-    if (data.errors?.epic) {
-      storeWarnings.push(`Epic Games: ${data.errors.epic}`);
-    }
+
+    detailSubtitle.textContent = data.exchangeRate
+      ? `Ordenado de menor a mayor · Referencia: 1 USD = ${Number(data.exchangeRate).toFixed(2)} ARS`
+      : "Ordenado de menor a mayor";
 
     if (!offers.length) {
-      storeResults.innerHTML = `
-        <div class="comparison">
-          <div class="no-offers">
-            No encontramos ofertas para este videojuego.
-            Puede que la tienda no lo tenga disponible
-            en Argentina o que no haya devuelto un precio.
-            ${storeWarnings.length ? `<br><small>${storeWarnings.join(" · ")}</small>` : ""}
-          </div>
+      offersBox.innerHTML = `
+        <div class="state-box">
+          No se encontraron ofertas verificables para este juego en las tiendas consultadas.
         </div>
       `;
       return;
     }
 
-    storeResults.innerHTML = `
-      <div class="comparison">
-        <div class="comparison-title">
-          ${gameName}
-        </div>
-
-        ${offers.map((offer, index) => renderOffer(offer, index)).join("")}
-
-        <div class="exchange-info">
-          Los precios se muestran en la moneda original.
-          El orden se calcula convirtiendo los valores a pesos argentinos.
-          ${
-            data.exchangeRate
-              ? `Referencia de conversión: 1 USD = ${Number(data.exchangeRate).toFixed(2)} ARS.`
-              : 'No se pudo obtener la cotización; algunas ofertas pueden no ordenarse correctamente.'
-          }
-          ${storeWarnings.length ? `<br>Aviso de consulta: ${storeWarnings.join(" · ")}.` : ""}
-        </div>
-      </div>
-    `;
-  } catch (error) {
-    if (requestId !== priceRequestNumber) return;
-
-    storeResults.innerHTML = `
-      <div class="comparison">
-        <div class="no-offers">
-          No se pudieron obtener los precios.
-          Intentá nuevamente.
-        </div>
+    currentOffersList = offers;
+    renderOffersPage(1);
+  } catch {
+    if (reqId !== detailReqId) return;
+    offersBox.innerHTML = `
+      <div class="state-box">
+        No se pudieron cargar las ofertas en este momento. Intentá nuevamente.
       </div>
     `;
   }
 }
 
-searchInput.addEventListener("input", autocomplete);
+function renderTaxCalculator() {
+  const rawPrice = Number(taxPriceInput.value);
+  const currency = taxCurrencySelect.value;
+  const iibb = Number(taxProvinceSelect.value);
+  const customRate = Number(taxRateInput.value);
+  const effectiveRate = customRate > 0 ? customRate : latestExchangeRate;
 
-searchButton.addEventListener("click", autocomplete);
+  const hasValidPrice = Number.isFinite(rawPrice) && rawPrice > 0;
+  const iva = 0.21;
+  const multiplier = 1 + iva + iibb;
 
-priceButton.addEventListener("click", showPrices);
+  taxResults.innerHTML = TAX_PLATFORMS.map(plat => {
+    let totalText = "—";
+    let detailText = plat.note;
 
-searchInput.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    hideSuggestions();
+    if (hasValidPrice) {
+      if (currency === "ARS") {
+        const finalArs = rawPrice * multiplier;
+        totalText = formatMoney(finalArs, "ARS");
+        detailText = `Base ${formatMoney(rawPrice, "ARS")} + IVA 21% + IIBB ${(iibb * 100).toFixed(1).replace(".0", "")}%`;
+      } else if (effectiveRate && effectiveRate > 0) {
+        const baseArs = rawPrice * effectiveRate;
+        const finalArs = baseArs * multiplier;
+        totalText = formatMoney(finalArs, "ARS");
+        detailText = `USD ${rawPrice.toFixed(2)} × ${effectiveRate.toFixed(2)} + IVA 21% + IIBB ${(iibb * 100).toFixed(1).replace(".0", "")}%`;
+      } else {
+        totalText = "Falta cotización";
+        detailText = "Ingresá una referencia USD/ARS o realizá una búsqueda en el comparador";
+      }
+    }
+
+    return `
+      <div class="tax-row">
+        <div class="tax-platform-badge">
+          <div class="tax-circle">${plat.badge}</div>
+          <div>
+            <div class="store-name">${plat.name}</div>
+            <div class="store-sub">${detailText}</div>
+          </div>
+        </div>
+        <div class="store-sub">
+          ${hasValidPrice ? formatMoney(rawPrice, currency) : "Ingresá un precio"}
+        </div>
+        <div class="tax-total">${totalText}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+menuButton.addEventListener("click", e => {
+  e.stopPropagation();
+  navDrawer.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+brandLogo.addEventListener("click", () => {
+  switchView("comparatorView");
+  showHomeCatalog();
+});
+
+backButton.addEventListener("click", showHomeCatalog);
+
+searchInput.addEventListener("input", triggerAutocomplete);
+searchButton.addEventListener("click", () => {
+  const q = searchInput.value.trim();
+  if (q) {
+    openGameDetail(q, "");
   }
+});
 
-  if (event.key === "Enter") {
-    event.preventDefault();
+searchInput.addEventListener("keydown", e => {
+  if (e.key === "Escape") hideSuggestions();
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    if (q) {
+      openGameDetail(q, "");
+    }
+  }
+});
+
+document.addEventListener("click", e => {
+  if (!navDrawer.contains(e.target) && e.target !== menuButton) {
+    navDrawer.classList.remove("open");
+  }
+  if (!document.getElementById("searchArea").contains(e.target)) {
     hideSuggestions();
   }
 });
 
-document.addEventListener("click", event => {
-  if (!event.target.closest(".search-area")) {
-    hideSuggestions();
-  }
+[taxPriceInput, taxCurrencySelect, taxProvinceSelect, taxRateInput].forEach(el => {
+  el.addEventListener("input", renderTaxCalculator);
+  el.addEventListener("change", renderTaxCalculator);
 });
+
+renderTaxCalculator();
+loadFeaturedGames();
 </script>
-
 </body>
 </html>
