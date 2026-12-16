@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameRadar - Game Price Comparison</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0b1020;
+  color: #f4f6ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 24px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #252d43;
+}
+
+.logo { font-size: 27px; font-weight: bold; }
+.logo span { color: #55e6a5; }
+
+header small { color: #aab4ca; }
+
+main {
+  max-width: 1100px;
+  margin: 65px auto;
+  padding: 20px;
+}
+
+h1 { font-size: 42px; text-align: center; }
+.subtitle {
+  text-align: center;
+  color: #aab4ca;
+  margin: 15px 0 35px;
+}
+
+.search {
+  display: flex;
+  max-width: 650px;
+  margin: auto;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #303c56;
+  background: #151d32;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  border: 0;
+  padding: 15px 23px;
+  border-radius: 10px;
+  background: #55e6a5;
+  color: #07150e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.results {
+  margin-top: 45px;
+  background: #151d32;
+  border: 1px solid #293550;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.results h2 { margin-bottom: 20px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 17px 10px;
+  border-bottom: 1px solid #303c56;
+}
+
+th { color: #aab4ca; }
+.price { color: #55e6a5; font-weight: bold; }
+.unavailable { color: #ff7777; }
+
+.note {
+  margin-top: 25px;
+  color: #aab4ca;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #78849c;
+  padding: 35px;
+}
+
+@media(max-width:600px) {
+  h1 { font-size: 30px; }
+  .search { flex-direction: column; }
+  .results { overflow-x: auto; }
+  header { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GAME<span>RADAR</span></div>
+  <small>GAME PRICE COMPARISON</small>
+</header>
+
+<main>
+  <h1>Find the best game prices</h1>
+  <p class="subtitle">
+    Compare games, discover discounts and save money.
+  </p>
+
+  <div class="search">
+    <input id="game" placeholder="Search a video game...">
+    <button onclick="searchGame()">Search</button>
+  </div>
+
+  <section class="results">
+    <h2 id="gameTitle">Price comparison</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Store</th>
+          <th>Price</th>
+          <th>Discount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="results">
+        <tr>
+          <td>Steam</td>
+          <td>--</td>
+          <td>--</td>
+          <td>Waiting for search</td>
+        </tr>
+        <tr>
+          <td>Epic Games</td>
+          <td>--</td>
+          <td>--</td>
+          <td>Waiting for search</td>
+        </tr>
+        <tr>
+          <td>Xbox Store</td>
+          <td>--</td>
+          <td>--</td>
+          <td>Waiting for search</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      Prices and availability will be connected to live store data
+      in a future update.
+    </p>
+  </section>
+</main>
+
+<footer>
+  © 2026 GameRadar - All rights reserved.
+</footer>
+
+<script>
+function searchGame() {
+  const game = document.getElementById("game").value.trim();
+
+  if (!game) {
+    alert("Please enter a game name.");
+    return;
+  }
+
+  document.getElementById("gameTitle").textContent =
+    "Results for: " + game;
+
+  document.getElementById("results").innerHTML = `
+    <tr><td>Steam</td><td>--</td><td>--</td><td>Not connected yet</td></tr>
+    <tr><td>Epic Games</td><td>--</td><td>--</td><td>Not connected yet</td></tr>
+    <tr><td>Xbox Store</td><td>--</td><td>--</td><td>Not connected yet</td></tr>
+  `;
+}
+</script>
+
+</body>
+</html>
